@@ -9,9 +9,9 @@ const has = (s, n) => ok(html.includes(s), n || "has: " + s.slice(0, 60));
 const hasnt = (s, n) => ok(!html.toLowerCase().includes(s.toLowerCase()), n || "lacks: " + s);
 
 /* files */
-["index.html","icon.webp","README.md","LICENSE","CODEOWNERS","CONTRIBUTING.md","BRANCH-PROTECTION.md","CODE_OF_CONDUCT.md","test.js"]
+["index.html","icon.webp","README.md","LICENSE","PRIVACY.md","CODEOWNERS","CONTRIBUTING.md","404.html","BRANCH-PROTECTION.md","CHANGELOG.md","CODE_OF_CONDUCT.md","test.js", ".editorconfig",".gitattributes",".editorconfig",".gitattributes",".gitignore", "SECURITY.md","SUPPORT.md"]
   .forEach(f => ok(fs.existsSync(path.join(dir, f)), "file exists " + f));
-ok(fs.readdirSync(dir).length === 9, "exactly 9 files");
+ok(fs.readdirSync(dir).length === 18, "exactly 18 files");
 const icon = fs.readFileSync(path.join(dir, "icon.webp"));
 ok(icon.slice(0,4).toString() === "RIFF" && icon.slice(8,12).toString() === "WEBP", "icon is webp");
 ok(icon.length > 2000 && icon.length < 60000, "icon compressed size sane (" + icon.length + ")");
@@ -25,7 +25,7 @@ ok(icon.length > 2000 && icon.length < 60000, "icon compressed size sane (" + ic
 })();
 /* embedded images: icon byte-matches icon.webp x3 (favicon, apple-touch, watermark) + 1 picture */
 const embedded = [...html.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)].map(m => Buffer.from(m[1], "base64"));
-ok(embedded.length === 4, "4 embedded webp images (icon x3 + picture), got " + embedded.length);
+ok(embedded.length === 5, "5 embedded webp images (icon x3 + picture + v4 hero), got " + embedded.length);
 ok(embedded.filter(b => b.equals(icon)).length === 3, "embedded icon byte-matches icon.webp (favicon+apple-touch+watermark)");
 const picture = embedded.find(b => !b.equals(icon));
 ok(!!picture && picture.slice(0,4).toString() === "RIFF" && picture.slice(8,12).toString() === "WEBP", "embedded picture is webp");
@@ -33,7 +33,7 @@ ok(!!picture && picture.length > 5000 && picture.length < 90000, "picture compre
 has('rel="icon"', "favicon"); has('rel="apple-touch-icon"', "apple-touch-icon");
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("All Rights Reserved"), "license ARR");
 ok(fs.readFileSync(path.join(dir,"LICENSE"),"utf8").includes("Joel Garland"), "license Joel Garland");
-ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@mrj101-dotcom"), "codeowners");
+ok(fs.readFileSync(path.join(dir,"CODEOWNERS"),"utf8").includes("@xgo-dotcom"), "codeowners");
 const contrib = fs.readFileSync(path.join(dir,"CONTRIBUTING.md"),"utf8");
 ok(contrib.toLowerCase().includes("ask first"), "contributing ask first");
 ok(contrib.includes("Xgo Chess Basics"), "contributing named for this app");
