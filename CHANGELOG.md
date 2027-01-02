@@ -1,3 +1,7 @@
+## 2 Jan 2027 — chess playability fixes
+
+- Chess Basics playability fixes (Agent 9 test): front-screen picture now reuses the inline hero artwork (icon-512.png is not in the repo and 404ed), Start Play scrolls straight to the setup board, the section nav is a bottom scroll bar instead of hidden (puzzle/quiz/log pages were navigation dead-ends), dead Sound rows removed (Basics has no sound feature), and notation disambiguates with castling escapes counted for mate detection. Stripe unchanged.
+
 ## 2 Jan 2027 — front screen like Ned Kelly
 
 - PlayStation-style front screen (realistic title picture, Start Play / Options / Settings / How to Play) with separate pages, full-screen phone layout, left rail removed so nothing is cut off or overlapped, and richer graphics detail (light, depth, sheen). Stripe unchanged.

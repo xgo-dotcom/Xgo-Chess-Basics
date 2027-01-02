@@ -226,7 +226,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.68}
 <style id="xgo-front-style">
 html,body{overflow-x:hidden!important;max-width:100vw}
 body{padding-left:0!important;margin-left:0!important;min-height:100dvh}
-nav.rail,.rail,.xgo-spec-rail,[class*="spec-rail"]{display:none!important}
+nav.rail{left:0;right:0;top:auto;bottom:0;width:auto;height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:60}nav.rail button{min-width:70px;min-height:54px}main{padding-bottom:118px!important}
 main,#xgo-main{margin-left:auto!important;margin-right:auto!important;max-width:min(1100px,100vw)!important;box-sizing:border-box}
 img,canvas,video,table{max-width:100%}
 /* graphics detail upgrade: richer light, depth and sheen on boards/cards/pieces */
@@ -236,7 +236,7 @@ main button:active{transform:scale(.97)}
 body.xgo-large-text{font-size:118%}
 body.xgo-reduce-motion *,body.xgo-reduce-motion *::before,body.xgo-reduce-motion *::after{animation:none!important;transition:none!important}
 #xgo-front{position:fixed;inset:0;z-index:9999;height:100dvh;width:100vw;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05070f}
-#xgo-front .bg{position:absolute;inset:0;background:url("icon-512.png") center/cover no-repeat;filter:saturate(1.15) contrast(1.07)}
+#xgo-front .bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 20%,#26356e,#05070f) center/cover no-repeat;filter:saturate(1.15) contrast(1.07)}
 #xgo-front .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,18,.28),rgba(3,6,18,.55) 45%,rgba(3,6,18,.94))}
 #xgo-front .wrap{position:relative;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));text-align:center}
 #xgo-front h1{font-size:clamp(30px,9vw,58px);line-height:1.02;margin:0 0 6px;text-shadow:0 4px 24px #000;letter-spacing:.5px}
@@ -266,13 +266,11 @@ body.xgo-reduce-motion *,body.xgo-reduce-motion *::before,body.xgo-reduce-motion
 <button type="button" data-xgo="how">How to Play</button>
 </div><p class="note">Original Xgo artwork (AI-generated illustration, not a photograph) · v1000.0</p></div>
 <section class="page" id="xgo-page-options" aria-label="Options"><h2>Options</h2><ul><li>Learning aid only — not a full chess engine, no online play, no rating claim.</li><li>Your practice log stays in this browser only.</li></ul>
-<div class="row"><span>Sound</span><button type="button" data-xgo-set="sound">Off</button></div>
 <div class="row"><span>Full screen</span><button type="button" data-xgo="fullscreen">Open</button></div>
 <p><button type="button" data-xgo="back">← Back</button></p></section>
 <section class="page" id="xgo-page-settings" aria-label="Settings"><h2>Settings</h2>
 <div class="row"><span>Large text</span><button type="button" data-xgo-set="large">Off</button></div>
 <div class="row"><span>Reduce motion</span><button type="button" data-xgo-set="motion">Off</button></div>
-<div class="row"><span>Sound</span><button type="button" data-xgo-set="sound">Off</button></div>
 <p class="note">Settings save on this device only. No account, no tracking.</p>
 <p><button type="button" data-xgo="back">← Back</button></p></section>
 <section class="page" id="xgo-page-how" aria-label="How to Play"><h2>How to Play</h2><ul><li>Start Play opens the guide: set up the board, then tap a piece to see its legal moves in green.</li><li>Work through moves, rules, special moves, puzzles and the quiz at your own pace.</li><li>Log each practice session — small and often beats rare and long.</li></ul>
@@ -287,11 +285,11 @@ function show(id){document.getElementById('xgo-front-menu').style.display=id?'no
 var t=id?document.querySelector('#xgo-page-'+id+' button'):document.querySelector('[data-xgo="play"]');if(t)t.focus()}
 F.addEventListener('click',function(e){var s=e.target.closest('[data-xgo-set]');if(s){S[s.dataset.xgoSet]=!S[s.dataset.xgoSet];save();apply();return}
 var b=e.target.closest('[data-xgo]');if(!b)return;var a=b.dataset.xgo;
-if(a==='play'){F.hidden=true;document.body.style.overflow='';window.scrollTo(0,0);var m=document.getElementById('xgo-main')||document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}}
+if(a==='play'){F.hidden=true;document.body.style.overflow='';var t=document.querySelector('#setupBoard');var m=document.getElementById('xgo-main')||document.querySelector('main');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}if(t){var go=function(){t.scrollIntoView({block:'start',behavior:'instant'})};requestAnimationFrame(go);if(document.readyState!=='complete')window.addEventListener('load',go,{once:true})}else window.scrollTo(0,0);}
 else if(a==='back')show(null);else if(a==='fullscreen'){var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(function(){})}
 else show(a)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!F.hidden)show(null)});
-document.body.style.overflow='hidden';apply();})();
+document.body.style.overflow='hidden';apply();function heroBg(){var img=document.querySelector('main img[src^="data:image"]');var bg=F.querySelector('.bg');if(img&&bg){bg.style.backgroundImage='url("'+img.src+'")';bg.style.backgroundSize='cover';bg.style.backgroundPosition='center'}}function syncSound(){var b=document.getElementById('soundBtn')||document.getElementById('sound');if(!b)return;var on=/Sound on/.test(b.textContent);if(!!S.sound!==on)b.click()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){heroBg();syncSound()});else{heroBg();syncSound()}F.addEventListener('click',function(e){if(e.target.closest('[data-xgo-set="sound"]'))setTimeout(syncSound,0)});})();
 </script>
 
 <a class="xgo-skip" href="#xgo-main">Skip to main content</a>
@@ -664,8 +662,8 @@ function moveNotation(b,m,opts){
   if(m.castle)s=m.castle==="K"?"O-O":"O-O-O";
   else if(m.piece==="P"){
     s=(m.capture?FILES[m.from%8]+"x":"")+sqName(m.to)+(m.promotion?"="+m.promotion:"");
-  }else s=m.piece+(m.capture?"x":"")+sqName(m.to);
-  const after=applyMove(b,m),opp=m.color==="w"?"b":"w",st=gameStatus(after,opp);
+  }else{const others=allLegalMoves(b,m.color,opts).filter(x=>x.to===m.to&&x.from!==m.from&&x.piece===m.piece);let dis="";if(others.length){if(!others.some(x=>x.from%8===m.from%8))dis=FILES[m.from%8];else if(!others.some(x=>Math.floor(x.from/8)===Math.floor(m.from/8)))dis=String(Math.floor(m.from/8)+1);else dis=sqName(m.from);}s=m.piece+dis+(m.capture?"x":"")+sqName(m.to);}
+  const after=applyMove(b,m),opp=m.color==="w"?"b":"w",st=gameStatus(after,opp,opts);
   if(st.checkmate)s+="#";else if(st.inCheck)s+="+";
   return s;
 }
